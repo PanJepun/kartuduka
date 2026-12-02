@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Duka - Save Jadi JPG</title>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f2040;padding:14px}
+.layout{display:flex;gap:16px;max-width:1050px;margin:auto;align-items:flex-start}
+.card{background:#fff;border-radius:20px;padding:18px;text-align:center;flex:1}
+.card-hasil{background:#fff;border-radius:20px;padding:18px;text-align:center;flex:1;position:sticky;top:14px}
+h2{margin:0 0 5px;color:#1a3a6a;font-size:22px}
+p{color:#666;font-size:14px;margin:0}
+label{font-weight:bold;font-size:14px;display:block;text-align:left;margin-top:14px}
+input{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-top:5px;font-size:15px}
+#previewFoto{width:110px;height:140px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #1a3a6a;margin:10px auto 0;display:none}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;font-weight:bold;cursor:pointer;margin-top:14px;font-size:18px}
+.btn-buat{background:#25D366;color:#fff}
+.btn-save{background:#1a3a6a;color:#fff}
+.btn-wa{background:#25D366;color:#fff}
+.hint{font-size:12px;color:#888;text-align:left;margin-top:4px}
+#hasil{width:100%;border-radius:14px;border:2px solid #eee;display:block}
+#placeholder{border:2px dashed #ccc;border-radius:14px;padding:60px 10px;color:#999;margin-top:14px}
+.ok{background:#e7ffe9;color:#0a7a2a;padding:10px;border-radius:10px;font-weight:bold;display:none;margin-top:12px}
+.info{background:#fff3cd;color:#7a5a00;padding:10px;border-radius:10px;font-size:13px;margin-top:12px;text-align:left}
+@media(max-width:800px){.layout{flex-direction:column}.card-hasil{position:static;width:100%}.card{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- CARD 1 KIRI : ISI DATA -->
+<div class="card">
+<h2>🌸 Isi Data 🌸</h2>
+<p>Isi di sini beb!</p>
+
+<label>1. Foto Almarhum</label>
+<input type="file" id="fotoInput" accept="image/*">
+<img id="previewFoto">
+
+<label>2. Nama Almarhum</label>
+<input type="text" id="namaInput" placeholder="SAJANAT SUPRIYONO">
+
+<label>3. Nama Organisasi / Keluarga Besar</label>
+<input type="text" id="orgInput" value="Keluarga Besar Ikasda Madiun">
+<div class="hint">Ini jadi tulisan ATAS + BAWAH, otomatis sama beb!</div>
+
+<label>4. Alumni / Keterangan di bawah nama</label>
+<input type="text" id="angkatanInput" value="Alumni 1984">
+
+<button class="btn btn-buat" onclick="buatJPG()">✨ LIHAT DI KANAN ➡️ ✨</button>
+
+<div class="info">💡 <b>CARA SAVE YANG BENER BEB:</b><br>1. Pencet <b>LIHAT DI KANAN</b> dulu, kartu muncul di kanan<br>2. Pencet <b>SAVE / DOWNLOAD JPG</b> -> muncul jendela <b>SAVE AS</b> pilih folder<br>3. File langsung jadi JPG di folder itu, <b>GAK KE-BUKA WPS / EDITOR!</b><br>4. Kalo di HP, abis SAVE, <b>JANGAN TAP NOTIF DOWNLOAD NYA!</b> Langsung buka Galeri aja!</div>
+</div>
+
+<!-- CARD 2 KANAN : HASIL JPG -->
+<div class="card-hasil">
+<h2>🖼️ Kartu JPG Jadi</h2>
+<p>Hasilnya langsung muncul di sini beb!</p>
+<div class="ok" id="okMsg">✅ UDAH JADI BEB! Pencet SAVE di bawah!</div>
+<div id="placeholder">Kartu JPG nya muncul di sini beb...<br><br>Isi kiri dulu, terus pencet tombol hijau!</div>
+<img id="hasil" style="display:none;margin-top:14px">
+
+<button class="btn btn-save" id="btnSAVE" style="display:none" onclick="saveJPG()">💾 SAVE / DOWNLOAD JPG</button>
+<button class="btn btn-wa" id="btnWA" style="display:none" onclick="shareWA()">📲 SHARE KE WA</button>
+<button class="btn" style="background:#eee" onclick="buatLagi()">🔄 BUAT LAGI</button>
+</div>
+
+</div>
+
+<!-- TEMPLATE POSTER DISEMBUNYIKAN -->
+<div style="position:absolute;left:-9999px;top:0;">
+<div id="poster" style="width:1080px;height:1920px;background:linear-gradient(to bottom,#a8d8f0 0%,#eaf6d8 45%,#fdf6c0 75%,#f5d76e 100%);position:relative;text-align:center;overflow:hidden;font-family:Arial;">
+<div style="font-size:46px;padding-top:28px;">🌸 🦋 🌷 🦋 🌸</div>
+<div style="font-size:52px;color:#1a3a6a;font-weight:bold;margin-top:10px;">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+<div id="orgOut" style="font-size:42px;color:#1a3a6a;font-weight:bold;margin-top:28px;padding:0 40px;line-height:1.25;">Keluarga Besar Ikasda Madiun</div>
+<div style="font-size:34px;margin-top:6px;">Turut berduka cita atas berpulangnya</div>
+<img id="fotoPoster" style="width:500px;height:620px;object-fit:cover;object-position:top;border-radius:50%;border:16px solid #1a3a6a;outline:6px solid #d4af37;margin-top:38px;background:#ddd;">
+<div id="namaOut" style="font-size:52px;color:#1a3a6a;font-weight:bold;margin-top:32px;text-transform:uppercase;padding:0 50px;line-height:1.1;">NAMA</div>
+<div id="angkatanOut" style="font-size:36px;color:#1a3a6a;font-weight:bold;margin-top:6px;">Alumni 1984</div>
+<div style="font-size:33px;font-style:italic;margin:42px 70px 0;line-height:1.6;color:#222;">"Semoga amal ibadah beliau diterima di sisi Nya dan keluarga yang ditinggalkan diberikan ketabahan."</div>
+<div style="font-size:46px;position:absolute;bottom:125px;left:0;right:0;">🌹 🌼 🌸 🦋 🌸 🌼 🌹</div>
+<div id="footerOut" style="position:absolute;bottom:38px;left:0;right:0;font-weight:bold;color:#1a3a6a;font-size:34px;letter-spacing:2px;">KELUARGA BESAR IKASDA MADIUN</div>
+</div>
+</div>
+
+<script>
+let params=new URLSearchParams(location.search);
+if(params.get('nama')) document.getElementById('namaInput').value=params.get('nama');
+if(params.get('org')) document.getElementById('orgInput').value=params.get('org');
+if(params.get('angkatan')) document.getElementById('angkatanInput').value=params.get('angkatan');
+
+let fotoData='';
+document.getElementById('fotoInput').addEventListener('change',function(e){
+  let f=e.target.files[0]; if(!f) return;
+  let r=new FileReader(); r.onload=function(ev){
+    fotoData=ev.target.result;
+    let p=document.getElementById('previewFoto'); p.src=fotoData; p.style.display='block';
+  }; r.readAsDataURL(f);
+});
+
+let lastJPG='';
+async function buatJPG(){
+  let nama=document.getElementById('namaInput').value.trim();
+  let org=document.getElementById('orgInput').value.trim();
+  if(!fotoData){ alert('Pilih foto dulu beb!'); return; }
+  if(!nama){ alert('Isi nama dulu beb!'); return; }
+  if(!org){ alert('Isi No.3 dulu beb!'); return; }
+  document.getElementById('namaOut').innerText=nama;
+  document.getElementById('angkatanOut').innerText=document.getElementById('angkatanInput').value;
+  document.getElementById('orgOut').innerText=org;
+  document.getElementById('footerOut').innerText=org.toUpperCase();
+  document.getElementById('fotoPoster').src=fotoData;
+  await new Promise(res=>setTimeout(res,600));
+  let canvas=await html2canvas(document.getElementById('poster'),{scale:1,useCORS:true,width:1080,height:1920});
+  lastJPG=canvas.toDataURL('image/jpeg',0.95);
+  document.getElementById('placeholder').style.display='none';
+  let h=document.getElementById('hasil'); h.src=lastJPG; h.style.display='block';
+  document.getElementById('okMsg').style.display='block';
+  document.getElementById('btnSAVE').style.display='block';
+  document.getElementById('btnWA').style.display='block';
+}
+
+// SAVE = DOWNLOAD - LANGSUNG JADI FILE JPG, PAKE SAVE AS, TIDAK BUKA EDITOR / WPS!
+async function saveJPG(){
+  if(!lastJPG) return;
+  let blob = await (await fetch(lastJPG)).blob();
+  let fileName = 'Poster-Duka-'+document.getElementById('namaInput').value+'.jpg';
+  try{
+    if(window.showSaveFilePicker){
+      let handle = await window.showSaveFilePicker({
+        suggestedName: fileName,
+        types: [{description:'JPG Image', accept:{'image/jpeg':['.jpg']}}]
+      });
+      let writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      alert('UDAH KE-SAVE JADI JPG BEB! ✅\nCek di folder yang kamu pilih tadi!\nTIDAK KE-BUKA WPS / EDITOR LAGI!');
+      return;
+    }
+  }catch(e){
+    if(e.name === 'AbortError') return;
+  }
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  alert('UDAH KE-SAVE JADI JPG BEB! ✅\nJANGAN TAP NOTIF DOWNLOAD NYA! Langsung buka Galeri / File Explorer aja!');
+}
+
+async function shareWA(){
+  if(!lastJPG) return;
+  try{
+    let blob=await (await fetch(lastJPG)).blob();
+    let file=new File([blob],'Poster-Duka.jpg',{type:'image/jpeg'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Poster Duka',text:'Poster Duka'});
+    } else { alert('Tahan gambar di atas beb, terus pilih Bagikan ke WA!'); }
+  }catch(e){ alert('Tahan gambar di atas beb, terus pilih Bagikan ke WA!'); }
+}
+
+function buatLagi(){
+  document.getElementById('hasil').style.display='none';
+  document.getElementById('placeholder').style.display='block';
+  document.getElementById('okMsg').style.display='none';
+  document.getElementById('btnSAVE').style.display='none';
+  document.getElementById('btnWA').style.display='none';
+}
+</script>
+</body>
+</html>

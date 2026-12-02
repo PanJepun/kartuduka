@@ -14,8 +14,10 @@ body{margin:0;font-family:Arial,sans-serif;background:#0f2040;padding:14px}
 h2{margin:0 0 5px;color:#1a3a6a;font-size:22px}
 p{color:#666;font-size:14px;margin:0}
 label{font-weight:bold;font-size:14px;display:block;text-align:left;margin-top:14px}
-input{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-top:5px;font-size:15px}
+input,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-top:5px;font-size:15px;font-family:Arial}
+textarea{min-height:80px;resize:vertical}
 #previewFoto{width:110px;height:140px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #1a3a6a;margin:10px auto 0;display:none}
+#previewFotoKenangan{width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
 .btn{width:100%;padding:16px;border:0;border-radius:14px;font-weight:bold;cursor:pointer;margin-top:14px;font-size:18px}
 .btn-buat{background:#25D366;color:#fff}
 .btn-save{background:#1a3a6a;color:#fff}
@@ -35,32 +37,41 @@ input{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-
 <!-- CARD 1 KIRI : ISI DATA -->
 <div class="card">
 <h2>🌸 Isi Data 🌸</h2>
-<p>Isi di sini beb!</p>
+<p>Isi di sini !</p>
 
-<label>1. Foto Almarhum</label>
+<label>1. Foto Almarhum (Atas)</label>
 <input type="file" id="fotoInput" accept="image/*">
 <img id="previewFoto">
 
 <label>2. Nama Almarhum</label>
-<input type="text" id="namaInput" placeholder="isi nama yang meninggal">
+<input type="text" id="namaInput" placeholder="Nama yg Meninggal">
 
 <label>3. Nama Organisasi / Keluarga Besar</label>
-<input type="text" id="orgInput" value="xxxx">
+<input type="text" id="orgInput" value="Keluarga Besar xxxxxxx">
 <div class="hint">Ini jadi tulisan ATAS + BAWAH, otomatis sama beb!</div>
 
 <label>4. Alumni / Keterangan di bawah nama</label>
-<input type="text" id="angkatanInput" value="yyyy">
+<input type="text" id="angkatanInput" value="YYYYYYYY">
 
-<button class="btn btn-buat" onclick="buatJPG()">✨ klick untuk proses ➡️ ✨</button>
+<label>5. Kenangan Untuk Almarhum 💛</label>
+<textarea id="kenanganInput" placeholder="Contoh: Beliau sosok yang baik, ramah, dan selalu jadi panutan kami. Kenangan bersama beliau akan selalu kami ingat...">Kenangan bersama beliau akan selalu kami ingat.</textarea>
+<div class="hint">Ini muncul di kolom kosong bawah, di bawah doa beb!</div>
 
-<div class="info">💡 <b>CARA SAVE YANG BENER :</b><br>1. Pencet <b>klick untuk proses</b> dulu, kartu muncul di kanan<br>2. Pencet <b>SAVE / DOWNLOAD JPG</b> -> muncul jendela <b>SAVE AS</b> pilih folder<br>3. File langsung jadi JPG di folder itu, <b>GAK KE-BUKA WPS / EDITOR!</b><br>4. Kalo di HP, abis SAVE, <b>JANGAN TAP NOTIF DOWNLOAD NYA!</b> Langsung buka Galeri aja!</div>
+<label>6. Foto Kenangan - Opsional</label>
+<input type="file" id="fotoKenanganInput" accept="image/*">
+<img id="previewFotoKenangan">
+<div class="hint">Foto bareng almarhum, foto kenangan, dll. Kalo gak diisi, cuma tulisan kenangan aja yang muncul beb!</div>
+
+<button class="btn btn-buat" onclick="buatJPG()">✨ KLICK UNTUK PROSES➡️ ✨</button>
+
+<div class="info">💡 <b>CARA SAVE:</b><br>1. Pencet <b>KLICK UNTUK PROSES</b> dulu<br>2. Pencet <b>SAVE / DOWNLOAD JPG</b> -> muncul SAVE AS -> pilih folder -> langsung jadi JPG, GAK KE-BUKA EDITOR!</div>
 </div>
 
 <!-- CARD 2 KANAN : HASIL JPG -->
 <div class="card-hasil">
 <h2>🖼️ Kartu JPG Jadi</h2>
 <p>Hasilnya langsung muncul di sini beb!</p>
-<div class="ok" id="okMsg">✅ UDAH JADI BEB! Pencet SAVE di bawah!</div>
+<div class="ok" id="okMsg">✅ UDAH JADI! Pencet SAVE di bawah!</div>
 <div id="placeholder">Kartu JPG nya muncul di sini beb...<br><br>Isi kiri dulu, terus pencet tombol hijau!</div>
 <img id="hasil" style="display:none;margin-top:14px">
 
@@ -71,19 +82,27 @@ input{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-
 
 </div>
 
-<!-- TEMPLATE POSTER DISEMBUNYIKAN -->
+<!-- TEMPLATE POSTER -->
 <div style="position:absolute;left:-9999px;top:0;">
 <div id="poster" style="width:1080px;height:1920px;background:linear-gradient(to bottom,#a8d8f0 0%,#eaf6d8 45%,#fdf6c0 75%,#f5d76e 100%);position:relative;text-align:center;overflow:hidden;font-family:Arial;">
-<div style="font-size:46px;padding-top:28px;">🌸 🦋 🌷 🦋 🌸</div>
-<div style="font-size:52px;color:#1a3a6a;font-weight:bold;margin-top:10px;">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
-<div id="orgOut" style="font-size:42px;color:#1a3a6a;font-weight:bold;margin-top:28px;padding:0 40px;line-height:1.25;">Keluarga Besar Ikasda Madiun</div>
-<div style="font-size:34px;margin-top:6px;">Turut berduka cita atas berpulangnya</div>
-<img id="fotoPoster" style="width:500px;height:620px;object-fit:cover;object-position:top;border-radius:50%;border:16px solid #1a3a6a;outline:6px solid #d4af37;margin-top:38px;background:#ddd;">
-<div id="namaOut" style="font-size:52px;color:#1a3a6a;font-weight:bold;margin-top:32px;text-transform:uppercase;padding:0 50px;line-height:1.1;">NAMA</div>
-<div id="angkatanOut" style="font-size:36px;color:#1a3a6a;font-weight:bold;margin-top:6px;">Alumni 1984</div>
-<div style="font-size:33px;font-style:italic;margin:42px 70px 0;line-height:1.6;color:#222;">"Semoga amal ibadah beliau diterima di sisi Nya dan keluarga yang ditinggalkan diberikan ketabahan."</div>
-<div style="font-size:46px;position:absolute;bottom:125px;left:0;right:0;">🌹 🌼 🌸 🦋 🌸 🌼 🌹</div>
-<div id="footerOut" style="position:absolute;bottom:38px;left:0;right:0;font-weight:bold;color:#1a3a6a;font-size:34px;letter-spacing:2px;">KELUARGA BESAR IKASDA MADIUN</div>
+<div style="font-size:46px;padding-top:22px;">🌸 🦋 🌷 🦋 🌸</div>
+<div style="font-size:50px;color:#1a3a6a;font-weight:bold;margin-top:8px;">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+<div id="orgOut" style="font-size:40px;color:#1a3a6a;font-weight:bold;margin-top:22px;padding:0 40px;line-height:1.25;">Keluarga Besar Ikasda Madiun</div>
+<div style="font-size:32px;margin-top:6px;">Turut berduka cita atas berpulangnya</div>
+<img id="fotoPoster" style="width:460px;height:560px;object-fit:cover;object-position:top;border-radius:50%;border:14px solid #1a3a6a;outline:6px solid #d4af37;margin-top:26px;background:#ddd;">
+<div id="namaOut" style="font-size:48px;color:#1a3a6a;font-weight:bold;margin-top:22px;text-transform:uppercase;padding:0 50px;line-height:1.1;">NAMA</div>
+<div id="angkatanOut" style="font-size:34px;color:#1a3a6a;font-weight:bold;margin-top:4px;">Lanud Iswahyudi</div>
+<div style="font-size:31px;font-style:italic;margin:26px 70px 0;line-height:1.5;color:#222;">"Semoga amal ibadah beliau diterima di sisi Nya dan keluarga yang ditinggalkan diberikan ketabahan."</div>
+
+<!-- KOLOM KENANGAN - ISI KOLOM KOSONG BAWAH -->
+<div id="kenanganBox" style="margin:28px 70px 0;background:rgba(255,255,255,0.75);border:3px solid #d4af37;border-radius:22px;padding:22px 24px;text-align:center;">
+<div style="font-size:30px;font-weight:bold;color:#1a3a6a;">💛 Kenangan Untuk Beliau 💛</div>
+<img id="fotoKenanganPoster" style="width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin-top:16px;display:none;">
+<div id="kenanganOut" style="font-size:30px;line-height:1.5;color:#333;margin-top:14px;font-style:italic;">Kenangan bersama beliau akan selalu kami ingat.</div>
+</div>
+
+<div style="font-size:44px;position:absolute;bottom:115px;left:0;right:0;">🌹 🌼 🌸 🦋 🌸 🌼 🌹</div>
+<div id="footerOut" style="position:absolute;bottom:32px;left:0;right:0;font-weight:bold;color:#1a3a6a;font-size:32px;letter-spacing:2px;">KELUARGA BESAR IKASDA MADIUN</div>
 </div>
 </div>
 
@@ -102,6 +121,15 @@ document.getElementById('fotoInput').addEventListener('change',function(e){
   }; r.readAsDataURL(f);
 });
 
+let fotoKenanganData='';
+document.getElementById('fotoKenanganInput').addEventListener('change',function(e){
+  let f=e.target.files[0]; if(!f) return;
+  let r=new FileReader(); r.onload=function(ev){
+    fotoKenanganData=ev.target.result;
+    let p=document.getElementById('previewFotoKenangan'); p.src=fotoKenanganData; p.style.display='block';
+  }; r.readAsDataURL(f);
+});
+
 let lastJPG='';
 async function buatJPG(){
   let nama=document.getElementById('namaInput').value.trim();
@@ -114,6 +142,9 @@ async function buatJPG(){
   document.getElementById('orgOut').innerText=org;
   document.getElementById('footerOut').innerText=org.toUpperCase();
   document.getElementById('fotoPoster').src=fotoData;
+  document.getElementById('kenanganOut').innerText=document.getElementById('kenanganInput').value || 'Kenangan bersama beliau akan selalu kami ingat.';
+  let fk=document.getElementById('fotoKenanganPoster');
+  if(fotoKenanganData){ fk.src=fotoKenanganData; fk.style.display='block'; } else { fk.style.display='none'; }
   await new Promise(res=>setTimeout(res,600));
   let canvas=await html2canvas(document.getElementById('poster'),{scale:1,useCORS:true,width:1080,height:1920});
   lastJPG=canvas.toDataURL('image/jpeg',0.95);
@@ -124,7 +155,6 @@ async function buatJPG(){
   document.getElementById('btnWA').style.display='block';
 }
 
-// SAVE = DOWNLOAD - LANGSUNG JADI FILE JPG, PAKE SAVE AS, TIDAK BUKA EDITOR / WPS!
 async function saveJPG(){
   if(!lastJPG) return;
   let blob = await (await fetch(lastJPG)).blob();
@@ -138,21 +168,16 @@ async function saveJPG(){
       let writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
-      alert('UDAH KE-SAVE JADI JPG BEB! ✅\nCek di folder yang kamu pilih tadi!\nTIDAK KE-BUKA WPS / EDITOR LAGI!');
+      alert('UDAH KE-SAVE JADI JPG BEB! ✅\nCek di folder yang kamu pilih tadi!');
       return;
     }
-  }catch(e){
-    if(e.name === 'AbortError') return;
-  }
+  }catch(e){ if(e.name === 'AbortError') return; }
   let url = URL.createObjectURL(blob);
   let a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = url; a.download = fileName;
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),3000);
-  alert('UDAH KE-SAVE JADI JPG BEB! ✅\nJANGAN TAP NOTIF DOWNLOAD NYA! Langsung buka Galeri / File Explorer aja!');
+  alert('UDAH KE-SAVE JADI JPG BEB! ✅\nJANGAN TAP NOTIF DOWNLOAD NYA! Langsung buka Galeri aja!');
 }
 
 async function shareWA(){
@@ -165,7 +190,6 @@ async function shareWA(){
     } else { alert('Tahan gambar di atas beb, terus pilih Bagikan ke WA!'); }
   }catch(e){ alert('Tahan gambar di atas beb, terus pilih Bagikan ke WA!'); }
 }
-
 function buatLagi(){
   document.getElementById('hasil').style.display='none';
   document.getElementById('placeholder').style.display='block';
